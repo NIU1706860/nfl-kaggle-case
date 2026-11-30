@@ -1,0 +1,292 @@
+{
+  "seed": 42,
+  "cutoff_season": 2020,
+  "final_scenario": "Escenari B (Esportiu + Mercat)",
+  "final_model_name": "LogReg_Core_Temporal",
+  "selection_reason": "Millor ROC-AUC, Log-Loss i Brier Score en validació creuada temporal de 5 folds, mantenint un model lineal senzill i estable.",
+  "core_temporal_params": {
+    "C": 0.2,
+    "half_life": 15.0
+  },
+  "best_params_B": {
+    "LogisticRegression": {
+      "clf__C": 0.005,
+      "clf__penalty": "l1",
+      "sel__k": 15
+    },
+    "KNN": {
+      "clf__n_neighbors": 101,
+      "clf__weights": "uniform",
+      "sel__k": 15
+    },
+    "RandomForest": {
+      "clf__max_depth": 6,
+      "clf__max_features": "sqrt",
+      "clf__min_samples_leaf": 25
+    },
+    "ExtraTrees": {
+      "clf__max_depth": 8,
+      "clf__max_features": 0.4,
+      "clf__min_samples_leaf": 60
+    },
+    "HistGradientBoosting": {
+      "clf__l2_regularization": 5.0,
+      "clf__learning_rate": 0.05,
+      "clf__max_leaf_nodes": 7,
+      "clf__min_samples_leaf": 100
+    },
+    "MLPClassifier": {
+      "clf__alpha": 4.0,
+      "clf__hidden_layer_sizes": [
+        64,
+        32
+      ],
+      "sel__k": 20
+    }
+  },
+  "best_params_A": {
+    "LogisticRegression": {
+      "clf__C": 0.005,
+      "clf__penalty": "l2",
+      "sel__k": 15
+    },
+    "KNN": {
+      "clf__n_neighbors": 101,
+      "clf__weights": "uniform",
+      "sel__k": 15
+    },
+    "RandomForest": {
+      "clf__max_depth": 6,
+      "clf__max_features": "sqrt",
+      "clf__min_samples_leaf": 25
+    },
+    "ExtraTrees": {
+      "clf__max_depth": 8,
+      "clf__max_features": 0.4,
+      "clf__min_samples_leaf": 60
+    },
+    "HistGradientBoosting": {
+      "clf__l2_regularization": 5.0,
+      "clf__learning_rate": 0.05,
+      "clf__max_leaf_nodes": 7,
+      "clf__min_samples_leaf": 100
+    },
+    "MLPClassifier": {
+      "clf__alpha": 1.0,
+      "clf__hidden_layer_sizes": [
+        64,
+        32
+      ],
+      "sel__k": 20
+    }
+  },
+  "best_model_A_name": "VotingEnsemble",
+  "cv_baselines": [
+    {
+      "Referència": "Dummy (sempre local)",
+      "ROC-AUC": 0.5,
+      "Log-Loss": 5.977025989018078,
+      "Brier": 0.43263152647052666,
+      "Accuracy": 0.5673684735294733,
+      "F1": 0.7239095084810714
+    },
+    {
+      "Referència": "Elo pre-partit (Escenari A)",
+      "ROC-AUC": 0.6854540078939465,
+      "Log-Loss": 0.6303750224727146,
+      "Brier": 0.2203110831612487,
+      "Accuracy": 0.64661935454866,
+      "F1": 0.710860030884531
+    },
+    {
+      "Referència": "Mercat Vegas (Escenari B)",
+      "ROC-AUC": 0.7132860715560285,
+      "Log-Loss": 0.6154996536260146,
+      "Brier": 0.2132867687404576,
+      "Accuracy": 0.6642746085126351,
+      "F1": 0.7274273163433526
+    }
+  ],
+  "cv_results_table": [
+    {
+      "Escenari": "Escenari A (Esportiu)",
+      "Model": "VotingEnsemble",
+      "ROC-AUC": 0.6903206134579742,
+      "ROC-AUC std": 0.013952565025823729,
+      "Log-Loss": 0.627295680503897,
+      "Log-Loss std": 0.00826920057742387,
+      "Brier": 0.21891344567652862,
+      "Accuracy": 0.6498118977020783,
+      "F1": 0.7201889798509872,
+      "Millors Hiperparàmetres": "Soft Voting: LR(2) + HGB(1) + RF(1)"
+    },
+    {
+      "Escenari": "Escenari A (Esportiu)",
+      "Model": "LogisticRegression",
+      "ROC-AUC": 0.6897915486141709,
+      "ROC-AUC std": 0.014576326960451056,
+      "Log-Loss": 0.627323549289508,
+      "Log-Loss std": 0.00845009005604997,
+      "Brier": 0.21892600952226768,
+      "Accuracy": 0.6471758686683823,
+      "F1": 0.717332352831869,
+      "Millors Hiperparàmetres": "{'clf__C': 0.005, 'clf__penalty': 'l2', 'sel__k': 15}"
+    },
+    {
+      "Escenari": "Escenari A (Esportiu)",
+      "Model": "RandomForest",
+      "ROC-AUC": 0.6891370374193909,
+      "ROC-AUC std": 0.012083866008824773,
+      "Log-Loss": 0.6284295501838961,
+      "Log-Loss std": 0.006991324589020018,
+      "Brier": 0.21943397984353458,
+      "Accuracy": 0.6494357683775429,
+      "F1": 0.7217297811585738,
+      "Millors Hiperparàmetres": "{'clf__max_depth': 6, 'clf__max_features': 'sqrt', 'clf__min_samples_leaf': 25}"
+    },
+    {
+      "Escenari": "Escenari A (Esportiu)",
+      "Model": "MLPClassifier",
+      "ROC-AUC": 0.6889609638135162,
+      "ROC-AUC std": 0.01400711994729712,
+      "Log-Loss": 0.6282620228302888,
+      "Log-Loss std": 0.008414097569331628,
+      "Brier": 0.21926986389441727,
+      "Accuracy": 0.6447451600300523,
+      "F1": 0.7142586733316241,
+      "Millors Hiperparàmetres": "{'clf__alpha': 1.0, 'clf__hidden_layer_sizes': (64, 32), 'sel__k': 20}"
+    },
+    {
+      "Escenari": "Escenari A (Esportiu)",
+      "Model": "ExtraTrees",
+      "ROC-AUC": 0.6879818981301077,
+      "ROC-AUC std": 0.0147830993907046,
+      "Log-Loss": 0.6290549108433772,
+      "Log-Loss std": 0.008368217964062338,
+      "Brier": 0.21972100650571402,
+      "Accuracy": 0.6466119535619438,
+      "F1": 0.7207040010879204,
+      "Millors Hiperparàmetres": "{'clf__max_depth': 8, 'clf__max_features': 0.4, 'clf__min_samples_leaf': 60}"
+    },
+    {
+      "Escenari": "Escenari A (Esportiu)",
+      "Model": "HistGradientBoosting",
+      "ROC-AUC": 0.6876036939515862,
+      "ROC-AUC std": 0.015317571008003529,
+      "Log-Loss": 0.6292906764703734,
+      "Log-Loss std": 0.010101068734267778,
+      "Brier": 0.21978167883135402,
+      "Accuracy": 0.6481268640374381,
+      "F1": 0.7192918181842999,
+      "Millors Hiperparàmetres": "{'clf__l2_regularization': 5.0, 'clf__learning_rate': 0.05, 'clf__max_leaf_nodes': 7, 'clf__min_samples_leaf': 100}"
+    },
+    {
+      "Escenari": "Escenari A (Esportiu)",
+      "Model": "KNN",
+      "ROC-AUC": 0.6831620617431925,
+      "ROC-AUC std": 0.01549234885000322,
+      "Log-Loss": 0.6320541376794011,
+      "Log-Loss std": 0.00878942240539468,
+      "Brier": 0.22097829895787385,
+      "Accuracy": 0.6426819030020863,
+      "F1": 0.7173559150561764,
+      "Millors Hiperparàmetres": "{'clf__n_neighbors': 101, 'clf__weights': 'uniform', 'sel__k': 15}"
+    },
+    {
+      "Escenari": "Escenari B (Esportiu + Mercat)",
+      "Model": "LogReg_Core_Temporal",
+      "ROC-AUC": 0.7139248614692132,
+      "ROC-AUC std": 0.019267746005818518,
+      "Log-Loss": 0.6123937940756039,
+      "Log-Loss std": 0.010244120292529474,
+      "Brier": 0.21213580431363122,
+      "Accuracy": 0.6640871587814046,
+      "F1": 0.7289021660972839,
+      "Millors Hiperparàmetres": "{'C': 0.2, 'half_life': 15.0}"
+    },
+    {
+      "Escenari": "Escenari B (Esportiu + Mercat)",
+      "Model": "LogisticRegression",
+      "ROC-AUC": 0.712958686798002,
+      "ROC-AUC std": 0.017934039647968802,
+      "Log-Loss": 0.6160407455376706,
+      "Log-Loss std": 0.009033216165533773,
+      "Brier": 0.2134386875323649,
+      "Accuracy": 0.6640864617600323,
+      "F1": 0.7262850783608711,
+      "Millors Hiperparàmetres": "{'clf__C': 0.005, 'clf__penalty': 'l1', 'sel__k': 15}"
+    },
+    {
+      "Escenari": "Escenari B (Esportiu + Mercat)",
+      "Model": "VotingEnsemble",
+      "ROC-AUC": 0.7122268173088447,
+      "ROC-AUC std": 0.017271318648165584,
+      "Log-Loss": 0.614456775418396,
+      "Log-Loss std": 0.008713969612314331,
+      "Brier": 0.21289440063693896,
+      "Accuracy": 0.6646507305220525,
+      "F1": 0.7287629617796434,
+      "Millors Hiperparàmetres": "Soft Voting: LR(2) + HGB(1) + RF(1)"
+    },
+    {
+      "Escenari": "Escenari B (Esportiu + Mercat)",
+      "Model": "MLPClassifier",
+      "ROC-AUC": 0.7103472154991113,
+      "ROC-AUC std": 0.016260766863164047,
+      "Log-Loss": 0.616268339954343,
+      "Log-Loss std": 0.007155646465157949,
+      "Brier": 0.21371919041040482,
+      "Accuracy": 0.6640905295476501,
+      "F1": 0.7279628500438372,
+      "Millors Hiperparàmetres": "{'clf__alpha': 4.0, 'clf__hidden_layer_sizes': (64, 32), 'sel__k': 20}"
+    },
+    {
+      "Escenari": "Escenari B (Esportiu + Mercat)",
+      "Model": "RandomForest",
+      "ROC-AUC": 0.7098329089281096,
+      "ROC-AUC std": 0.017105284896319763,
+      "Log-Loss": 0.614880699628552,
+      "Log-Loss std": 0.008871781332252733,
+      "Brier": 0.2132842779376615,
+      "Accuracy": 0.6618316838643308,
+      "F1": 0.730887700117419,
+      "Millors Hiperparàmetres": "{'clf__max_depth': 6, 'clf__max_features': 'sqrt', 'clf__min_samples_leaf': 25}"
+    },
+    {
+      "Escenari": "Escenari B (Esportiu + Mercat)",
+      "Model": "ExtraTrees",
+      "ROC-AUC": 0.7090536730206531,
+      "ROC-AUC std": 0.019843970912061373,
+      "Log-Loss": 0.6149382569099238,
+      "Log-Loss std": 0.009413002102646435,
+      "Brier": 0.213268876228349,
+      "Accuracy": 0.6605204750567284,
+      "F1": 0.7292758661034029,
+      "Millors Hiperparàmetres": "{'clf__max_depth': 8, 'clf__max_features': 0.4, 'clf__min_samples_leaf': 60}"
+    },
+    {
+      "Escenari": "Escenari B (Esportiu + Mercat)",
+      "Model": "HistGradientBoosting",
+      "ROC-AUC": 0.7088711994348922,
+      "ROC-AUC std": 0.017229644378658104,
+      "Log-Loss": 0.6156459376522013,
+      "Log-Loss std": 0.00942933205415587,
+      "Brier": 0.2135050240505097,
+      "Accuracy": 0.6623973759295676,
+      "F1": 0.731598348159399,
+      "Millors Hiperparàmetres": "{'clf__l2_regularization': 5.0, 'clf__learning_rate': 0.05, 'clf__max_leaf_nodes': 7, 'clf__min_samples_leaf': 100}"
+    },
+    {
+      "Escenari": "Escenari B (Esportiu + Mercat)",
+      "Model": "KNN",
+      "ROC-AUC": 0.702203568279443,
+      "ROC-AUC std": 0.017342400226831926,
+      "Log-Loss": 0.620062221428463,
+      "Log-Loss std": 0.008171239962857409,
+      "Brier": 0.2153861424724505,
+      "Accuracy": 0.660521354237894,
+      "F1": 0.7296841173322356,
+      "Millors Hiperparàmetres": "{'clf__n_neighbors': 101, 'clf__weights': 'uniform', 'sel__k': 15}"
+    }
+  ]
+}
